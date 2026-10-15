@@ -138,4 +138,4 @@ distributed separately under its own terms of use.
 
 ## Contact
 
-Questions and issues: open a GitHub issue or contact **[CONTACT EMAIL — to be added]**.
+Questions and issues: Shovito Barua Soumma ([shovito@asu.edu](mailto:shovito@asu.edu)).
