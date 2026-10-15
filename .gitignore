@@ -1,0 +1,16 @@
+# The dataset is distributed separately (see data/README.md)
+data/*
+!data/README.md
+
+# Everything the scripts generate (recreate with run_all.sh)
+work/
+results/
+
+# Local notes (not published)
+README_private.md
+
+# Python, Jupyter and OS files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

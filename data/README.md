@@ -1,0 +1,23 @@
+# Dataset location
+
+The CardioACT dataset is not part of this repository. Request it at **[DATASET LINK — to be added]**
+and place the `CardioACT/` folder here:
+
+```
+data/
+└── CardioACT/
+    ├── README.md
+    ├── labels.csv
+    ├── subjects.csv
+    ├── medication/
+    │   ├── adherence_daily.csv
+    │   └── pillsy_events.csv
+    └── sensor/
+        ├── P01.parquet
+        ├── …
+        └── P40.parquet
+```
+
+Everything in this folder except this README is ignored by git, so the data cannot be committed by
+accident. To keep the dataset elsewhere, pass `--data /path/to/CardioACT` to the scripts (see the
+main README).
