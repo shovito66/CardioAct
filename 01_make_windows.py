@@ -18,7 +18,7 @@ Outputs (work/)
                                label, activity, intensity, binary, fold
     labeled_samples.parquet    the samples of those windows (IMU + GPS)
 
-    python 01_make_windows.py [--data data/CardioACT]
+    python 01_make_windows.py [--data data/CardioAct-dataset]
 """
 from __future__ import annotations
 

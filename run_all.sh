@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce every result, table and figure of the paper.
-#   bash run_all.sh                       dataset in data/CardioACT/ (or ../CardioACT/)
-#   bash run_all.sh /path/to/CardioACT    dataset elsewhere
+#   bash run_all.sh                              dataset in data/CardioAct-dataset/ (or ../CardioAct-dataset/)
+#   bash run_all.sh /path/to/CardioAct-dataset    dataset elsewhere
 set -euo pipefail
 cd "$(dirname "$0")"
 PYTHON="${PYTHON:-python3}"

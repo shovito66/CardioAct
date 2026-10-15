@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Dataset statistics (paper: Section 5 and the glance table), computed from the CardioACT folder only.
 
-    python 00_dataset_stats.py [--data data/CardioACT]
+    python 00_dataset_stats.py [--data data/CardioAct-dataset]
 
 Writes results/dataset_stats/:
     overview.csv      dataset-level numbers (participants, samples, windows, labels, medication)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Dataset figures of the paper, computed from the CardioACT folder only.
 
-    python 05_dataset_figures.py [--data data/CardioACT] [--replot]
+    python 05_dataset_figures.py [--data data/CardioAct-dataset] [--replot]
 
 Step 1 summarizes the 40 sensor files into small tables in results/figures/data/ (about 1-2 min).
 Step 2 draws the figures. --replot skips step 1 and reuses the tables.

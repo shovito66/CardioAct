@@ -45,11 +45,11 @@ CardioAct/
 ## Getting the data
 
 The CardioACT dataset is available at **[DATASET LINK — to be added]** under its own terms of use.
-After downloading it, place the `CardioACT/` folder inside `data/`:
+After downloading it, place the `CardioAct-dataset/` folder inside `data/`:
 
 ```
 data/
-└── CardioACT/
+└── CardioAct-dataset/
     ├── README.md
     ├── labels.csv
     ├── subjects.csv
@@ -62,8 +62,8 @@ data/
         └── P40.parquet
 ```
 
-The scripts also find the dataset in a `CardioACT/` folder next to this repository. For any other
-location, pass `--data /path/to/CardioACT` to scripts 00, 01 and 05, or the path as the argument of
+The scripts also find the dataset in a `CardioAct-dataset/` folder next to this repository. For any other
+location, pass `--data /path/to/CardioAct-dataset` to scripts 00, 01 and 05, or the path as the argument of
 `run_all.sh`.
 
 ## Setup
@@ -90,7 +90,7 @@ per activity, adherence, and how to link bottle openings to the phone's sensor s
 ## Reproducing the paper
 
 ```bash
-bash run_all.sh                     # or: bash run_all.sh /path/to/CardioACT
+bash run_all.sh                     # or: bash run_all.sh /path/to/CardioAct-dataset
 ```
 
 ## The benchmark in brief

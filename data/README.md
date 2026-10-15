@@ -1,11 +1,11 @@
 # Dataset location
 
 The CardioACT dataset is not part of this repository. Request it at **[DATASET LINK — to be added]**
-and place the `CardioACT/` folder here:
+and place the `CardioAct-dataset/` folder here:
 
 ```
 data/
-└── CardioACT/
+└── CardioAct-dataset/
     ├── README.md
     ├── labels.csv
     ├── subjects.csv
@@ -19,5 +19,5 @@ data/
 ```
 
 Everything in this folder except this README is ignored by git, so the data cannot be committed by
-accident. To keep the dataset elsewhere, pass `--data /path/to/CardioACT` to the scripts (see the
+accident. To keep the dataset elsewhere, pass `--data /path/to/CardioAct-dataset` to the scripts (see the
 main README).

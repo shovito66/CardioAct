@@ -15,11 +15,11 @@ TABLES = RESULTS / "tables"     # every table of the paper
 
 
 def _default_data() -> Path:
-    """The dataset folder: data/CardioACT/ inside this repository, or a CardioACT/ folder next to it."""
-    for p in (HERE / "data" / "CardioACT", HERE.parent / "CardioACT"):
+    """The dataset folder: data/CardioAct-dataset/ inside this repository, or a CardioAct-dataset/ folder next to it."""
+    for p in (HERE / "data" / "CardioAct-dataset", HERE.parent / "CardioAct-dataset"):
         if (p / "sensor").is_dir():
             return p
-    return HERE / "data" / "CardioACT"
+    return HERE / "data" / "CardioAct-dataset"
 
 
 DEFAULT_DATA = _default_data()
@@ -47,7 +47,7 @@ def data_arg(ap: argparse.ArgumentParser) -> argparse.ArgumentParser:
 def sensor_files(data: Path) -> list[Path]:
     files = sorted((Path(data) / "sensor").glob("P*.parquet"), key=lambda p: int(p.stem[1:]))
     if not files:
-        raise FileNotFoundError(f"no sensor files in {Path(data) / 'sensor'}. Put the dataset in data/CardioACT/ "
+        raise FileNotFoundError(f"no sensor files in {Path(data) / 'sensor'}. Put the dataset in data/CardioAct-dataset/ "
                                 "(see data/README.md) or pass --data PATH.")
     return files
 
