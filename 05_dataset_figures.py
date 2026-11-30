@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Dataset figures of the paper, computed from the CardioACT folder only.
+"""Dataset figures of the paper, computed from the CardioAct folder only.
 
     python 05_dataset_figures.py [--data data/CardioAct-dataset] [--replot]
 

@@ -9,8 +9,8 @@ averaged over the 3 seeds of each fold. Writes to results/tables/:
 
     benchmark_summary.csv   all models, inputs, tasks and metrics (full precision)
     benchmark_table.md      the same, rounded, as Markdown
-    results_full.tex        paper table tbl:results_full (macro-F1 and balanced accuracy)
-    results_accuracy.tex    paper table tbl:results_acc (macro-F1 and accuracy)
+    results_full.tex        the Online-only results table of the paper (macro-F1 and balanced accuracy)
+    results_accuracy.tex    the same runs with plain accuracy (not in the paper)
 
 Bold in the LaTeX tables: the best macro-F1 within each input group.
 """
@@ -54,7 +54,7 @@ def ordered(summary: pd.DataFrame, task: str) -> pd.DataFrame:
 
 # ------------------------------------------------------------------------------------- Markdown
 def markdown(summary: pd.DataFrame) -> str:
-    lines = ["# CardioACT benchmark", "",
+    lines = ["# CardioAct benchmark", "",
              "Labeled windows (up to 5 samples at 1 Hz), 5 subject-wise folds; mean ± SD over folds. "
              "Neural-network scores are averaged over 3 seeds per fold.", ""]
     names = {f: n for f, n, _, _ in GROUPS}
@@ -106,7 +106,7 @@ def latex(summary: pd.DataFrame, label: str, second: str) -> str:
              r"\begin{tabular}{@{}llcccccc@{}}",
              r"\toprule",
              r" & & \multicolumn{2}{c}{\textbf{Activity} (16 classes)} & \multicolumn{2}{c}{\textbf{Intensity} "
-             r"(3 classes)} & \multicolumn{2}{c}{\textbf{Sedentary vs.\ active}} \\",
+             r"(3 classes)} & \multicolumn{2}{c}{\textbf{Energy} ($\le$ vs.\ $>$\,1.5 MET)} \\",
              r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}",
              rf"\textbf{{Input}} & \textbf{{Model}} & Macro-F1 & {second_name} & Macro-F1 & {second_name} & "
              rf"Macro-F1 & {second_name} \\",

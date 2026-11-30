@@ -1,16 +1,15 @@
-# CardioACT benchmark
+# CardioAct: code for the dataset
 
-Code for the paper **"CardioAct: A Free-Living Smartphone Dataset and Benchmark for Daily Activity and
-Medication Routines in Adults With Cardiovascular Risk"**. It loads the CardioACT dataset, computes
-the dataset statistics, runs the baseline benchmark and reproduces every figure and results table
-of the paper.
+Code for the paper **"CardioAct: Free-Living Smartphone Dataset of Daily Activity and Medication in Adults with Cardiovascular Risk"**. It loads the CardioAct dataset, computes the dataset statistics
+and the technical validation, runs the reference activity-recognition baselines, and reproduces the
+data figures and the results table of the paper.
 
-CardioACT contains smartphone motion and GPS sensing from 40 adults with or at risk of heart
-failure, collected during an eight-week study protocol, together with 2,218 in-situ activity labels
-and smart pill-bottle records of medication taking. The dataset itself is not part of this
+CardioAct contains smartphone motion and GPS sensing from 40 adults (5 with diagnosed heart failure
+and 35 with cardiovascular risk factors), collected during an eight-week study protocol, together with
+2,218 in-situ activity reports, smart pill-bottle opening and closing events, and daily dose logs. The dataset itself is not part of this
 repository (see [Getting the data](#getting-the-data)).
 
-![Overview of the CardioACT study: recruitment, data collection with a study phone and a smart pill bottle, data preparation, release and benchmark, and the eight-week study protocol](docs/research_protocol.png)
+![Overview of the CardioAct study: recruitment, data collection with a study phone and a smart pill bottle, data preparation, release and benchmark, and the eight-week study protocol](docs/research_protocol.png)
 
 *Overview of the study, from recruitment to the released dataset and benchmark, with the eight-week
 study protocol below (paper Fig. `fig:overview`; [PDF](docs/research_protocol.pdf)).*
@@ -30,13 +29,11 @@ CardioAct/
 ├── 03_neural_nets.py             neural networks on the raw signal
 ├── 04_results_table.py           results tables (Markdown and LaTeX)
 ├── 05_dataset_figures.py         dataset figures
-├── 06_hardness_figure.py         factors associated with benchmark difficulty
-├── 07_benchmark_figure.py        every model on every task (appendix figure)
-├── 08_activity_per_class.py      per-class F1 of the activity task
+├── 06_technical_validation.py    technical validation: recording, sensor values, labels vs. sensors, medication
 ├── common.py                     shared paths, constants and helpers
 ├── figure_style.py               shared figure style
 ├── splits.csv                    the fixed subject-wise folds
-├── run_all.sh                    runs scripts 00–08 in order
+├── run_all.sh                    runs scripts 00–06 in order
 ├── METHODS.md                    full description of the benchmark
 ├── requirements.txt
 └── results/                      created by the scripts (not part of the repository)
@@ -44,7 +41,7 @@ CardioAct/
 
 ## Getting the data
 
-The CardioACT dataset is available at **[DATASET LINK — to be added]** under its own terms of use.
+The CardioAct dataset is available at **[DATASET LINK — to be added]** under its own terms of use.
 After downloading it, place the `CardioAct-dataset/` folder inside `data/`:
 
 ```
@@ -63,7 +60,7 @@ data/
 ```
 
 The scripts also find the dataset in a `CardioAct-dataset/` folder next to this repository. For any other
-location, pass `--data /path/to/CardioAct-dataset` to scripts 00, 01 and 05, or the path as the argument of
+location, pass `--data /path/to/CardioAct-dataset` to scripts 00, 01, 05 and 06, or the path as the argument of
 `run_all.sh`.
 
 ## Setup
@@ -103,7 +100,7 @@ bash run_all.sh                     # or: bash run_all.sh /path/to/CardioAct-dat
   |---|---|---|
   | Activity | the 16 activities with ≥ 20 windows from ≥ 5 participants | 2,144 |
   | Intensity | sedentary (≤ 1.5 MET), light (1.5–3 MET), moderate-to-vigorous (≥ 3 MET) | 2,218 |
-  | Sedentary vs. active | ≤ 1.5 MET vs. > 1.5 MET | 2,218 |
+  | Energy (derived from the reported activity) | ≤ 1.5 MET vs. > 1.5 MET | 2,218 |
 
 - **Evaluation:** 5 fixed subject-wise folds (`splits.csv`); no participant is in both training and
   test data. Macro-F1 (primary), balanced accuracy and accuracy, as mean ± SD over the test folds.
@@ -122,18 +119,19 @@ If you use the dataset or this code, please cite:
 
 ```bibtex
 @article{cardioact2026,
-  title   = {CardioAct: A Free-Living Smartphone Dataset and Benchmark for Daily Activity and
-             Medication Routines in Adults With Cardiovascular Risk},
-  author  = {AUTHORS},
-  journal = {Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies},
+  title   = {CardioAct: Free-Living Smartphone Dataset of Daily Activity and Medication in Adults
+             with Cardiovascular Risk},
+  author  = {Soumma, Shovito Barua and Mamun, Abdullah and Evangelista, Lorraine and
+             Cook, Diane J. and Ghasemzadeh, Hassan},
+  journal = {Scientific Data},
   year    = {2026},
-  note    = {To appear. DOI and page numbers to be added. Code: https://github.com/shovito66/CardioAct}
+  note    = {Under review. Dataset DOI to be added. Code: https://github.com/shovito66/CardioAct}
 }
 ```
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE). The CardioACT dataset is
+The code in this repository is released under the [MIT License](LICENSE). The CardioAct dataset is
 distributed separately under its own terms of use.
 
 ## Contact

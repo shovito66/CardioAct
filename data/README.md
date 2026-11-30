@@ -1,6 +1,6 @@
 # Dataset location
 
-The CardioACT dataset is not part of this repository. Request it at **[DATASET LINK — to be added]**
+The CardioAct dataset is not part of this repository. It is available at **[DATASET LINK — to be added]**
 and place the `CardioAct-dataset/` folder here:
 
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Dataset statistics (paper: Section 5 and the glance table), computed from the CardioACT folder only.
+"""Dataset statistics (paper: Data Records and Technical Validation), computed from the CardioAct folder only.
 
     python 00_dataset_stats.py [--data data/CardioAct-dataset]
 

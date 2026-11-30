@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Extract the labeled windows from the CardioACT folder and assign the fixed subject-wise folds.
+"""Extract the labeled windows from the CardioAct folder and assign the fixed subject-wise folds.
 
 Benchmark unit: one labeled window = the burst of (nominally) 5 samples at 1 Hz that the participant's
 activity label belongs to. Neighboring unlabeled windows are not used.
@@ -7,7 +7,8 @@ activity label belongs to. Neighboring unlabeled windows are not used.
 Tasks
     activity   labels with >= 20 windows from >= 5 participants (16 classes); other windows are left out
     intensity  sedentary (MET <= 1.5) / light (1.5-3) / mvpa (moderate-to-vigorous, MET >= 3), all windows
-    binary     sedentary (MET <= 1.5) vs. active (MET > 1.5), all windows
+    binary     energy: low (MET <= 1.5) vs. higher (MET > 1.5), all windows; derived from the
+               reported activity, so it is not a measurement of sedentary behavior
 
 Splits
     5 subject-wise folds (no participant in both train and test), stored in splits.csv. The file is part

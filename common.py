@@ -1,4 +1,4 @@
-"""Shared paths, constants and helpers for the CardioACT benchmark scripts."""
+"""Shared paths, constants and helpers for the CardioAct scripts."""
 from __future__ import annotations
 
 import argparse
@@ -40,7 +40,7 @@ METRICS = ["macro_f1", "balanced_accuracy", "accuracy"]
 
 
 def data_arg(ap: argparse.ArgumentParser) -> argparse.ArgumentParser:
-    ap.add_argument("--data", type=Path, default=DEFAULT_DATA, help="path to the CardioACT dataset folder")
+    ap.add_argument("--data", type=Path, default=DEFAULT_DATA, help="path to the CardioAct dataset folder")
     return ap
 
 

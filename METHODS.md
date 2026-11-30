@@ -1,8 +1,8 @@
-# CardioACT benchmark: methods
+# CardioAct benchmark: methods
 
 This file describes how the benchmark was built and evaluated. Every step is implemented in the
 numbered scripts (`01_make_windows.py` to `04_results_table.py`), and all of them read only the
-CardioACT dataset.
+CardioAct dataset.
 
 ## 1. Benchmark instances
 
@@ -25,15 +25,15 @@ dataset and are based on the Compendium of Physical Activities.
 |---|---|---|---|
 | **Activity** | 16 | Every activity with ≥ 20 labeled windows from ≥ 5 participants: Bathe, Clean, Cook, Dress, Drive, Eat, Exercise, Play, Read, Relax, Sleep, Socialize, Travel, Walk, Watch TV, Work. Windows of rarer activities are excluded from this task only. | 2,144 |
 | **Intensity** | 3 | Sedentary (MET ≤ 1.5), light (1.5 < MET < 3), moderate-to-vigorous (MVPA, MET ≥ 3). | 2,218 (1,041 / 912 / 265) |
-| **Sedentary vs. active** | 2 | Sedentary (MET ≤ 1.5) vs. active (MET > 1.5). | 2,218 (1,041 / 1,177) |
+| **Energy** | 2 | Low (MET ≤ 1.5) vs. higher (MET > 1.5) energy cost of the reported activity. | 2,218 (1,041 / 1,177) |
 
 **Threshold for the binary task.** We use 1.5 MET, the standard cutoff for sedentary behavior (energy
 expenditure ≤ 1.5 MET; Sedentary Behavior Research Network consensus, Tremblay et al., 2017). It is
 also the upper bound of the sedentary band in the intensity task.
 
 The cutoff gives two almost balanced classes (47% vs. 53%):
-- **Sedentary:** Work, Watch TV, Read, Sleep, Bathe and other seated or lying activities.
-- **Active:** Eat, Relax, Drive, Socialize, Exercise, Clean, Cook, Walk and others.
+- **Low (≤ 1.5 MET):** Work, Watch TV, Read, Sleep, Bathe and other seated or lying activities.
+- **Higher (> 1.5 MET):** Eat, Relax, Drive, Socialize, Exercise, Clean, Cook, Walk and others.
 
 Two caveats apply:
 - The MET value belongs to the activity label, not to the measured movement. Some labels above 1.5
@@ -177,10 +177,10 @@ brackets:
 |---|---|---|---|---|---|
 | Activity (16) | 0.03 (0.06) | 0.08 ± 0.02 (0.09), XGBoost | 0.11 ± 0.04 (0.17), logistic regression | 0.06 ± 0.02 (0.11), 1D-CNN | 0.11 ± 0.02 (0.19), MLP |
 | Intensity (3) | 0.21 (0.33) | 0.35 ± 0.05 (0.37), XGBoost | 0.37 ± 0.03 (0.38), XGBoost | 0.35 ± 0.04 (0.37), 1D-CNN | 0.38 ± 0.02 (0.40), Transformer |
-| Sedentary vs. active (2) | 0.35 (0.50) | 0.53 ± 0.02 (0.53), random forest | 0.57 ± 0.04 (0.57), random forest | 0.52 ± 0.03 (0.53), 1D-CNN | 0.55 ± 0.02 (0.56), MLP |
+| Energy (2) | 0.35 (0.50) | 0.53 ± 0.02 (0.53), random forest | 0.57 ± 0.04 (0.57), random forest | 0.52 ± 0.03 (0.53), 1D-CNN | 0.55 ± 0.02 (0.56), MLP |
 
 **Motion alone.** With motion only, balanced accuracy stays close to chance on every task. Even the
-binary sedentary-vs-active task reaches only 0.53 (chance is 0.50).
+binary energy task reaches only 0.53 (chance is 0.50).
 
 **Adding GPS and time of day.** Context improves every model on every task (27 of 27 model–task
 pairs). With the same information, the neural networks and the traditional models reach similar

@@ -17,6 +17,4 @@ reads_data 01_make_windows.py
 "$PYTHON" 03_neural_nets.py
 "$PYTHON" 04_results_table.py
 reads_data 05_dataset_figures.py
-"$PYTHON" 06_hardness_figure.py
-"$PYTHON" 07_benchmark_figure.py
-"$PYTHON" 08_activity_per_class.py
+reads_data 06_technical_validation.py
